@@ -90,7 +90,7 @@ pupil-apriltags =  "*"
 pydantic = "*"
 scipy = ">=1.16.3, <2"
 webpolicy = { git = "https://github.com/mhyatt000/webpolicy.git", rev = "master" }
-gello = {  git = "https://github.com/mhyatt000/gello_software.git",  rev = "main" }
+gello = {  git = "https://github.com/mhyatt000/gello_software.git",  rev = "f1dd359" }
 #gello = {  path = "src/gello" }
 pynput = ">=1.8.1, <2"
 pyspacemouse = ">=2.0.0, <3"
