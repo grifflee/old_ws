@@ -57,16 +57,15 @@ ROS_LOCALHOST_ONLY = "1"
 ROS_LOG_DIR = "/tmp/ros_log"
 RMW_IMPLEMENTATION = "rmw_fastrtps_cpp"
 FASTDDS_BUILTIN_TRANSPORTS = "UDPv4"
-COLCON_LOG_PATH = "/tmp/colcon_log"
 
 [tasks.xlaunch]
 cmd = "ros2 launch xnodes"
 depends-on = [ "build_xnodes", "setup", ]
 
-
-
 [tasks.build_xnodes]
-cmd = "bash -lc 'cd $PIXI_PROJECT_ROOT && colcon build --packages-select xnodes'"
+cmd = "bash -lc 'cd $PIXI_PROJECT_ROOT && COLCON_LOG_PATH=$HOME/.colcon/log colcon build --packages-select xnodes'"
+# clean first: colcon fails with "setup.py develop --uninstall not recognized" when a stale editable install exists (modern setuptools removed that flag)
+depends-on = ["clean_xnodes"]
 
 [tasks.init_xarm]
 cmd = "git submodule update --init --recursive && git pull --recurse-submodules"
@@ -96,6 +95,8 @@ pynput = ">=1.8.1, <2"
 pyspacemouse = ">=2.0.0, <3"
 dynamixel-sdk = ">=4.0.3, <5"
 zarr = ">=3.1.5, <4"
+mcap-protobuf-support = "*"
+foxglove-schemas-protobuf = "*"
 numcodecs = ">=0.16.5, <0.17"
 opencv-python = "*"
 
@@ -143,3 +144,4 @@ ros-humble-generate-parameter-library = "*"
 ros-humble-ros-testing = "*"
 librealsense = "*"
 poco = "*"
+ros-humble-foxglove-bridge = ">=0.8.2,<0.9"
